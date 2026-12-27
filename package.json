@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "check": "biome ci . && tsc -p . && vitest run && vite build --emptyOutDir",
     "typecheck": "tsc -p .",
     "lint": "biome ci .",
     "fmt": "biome check --write .",
