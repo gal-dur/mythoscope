@@ -1,0 +1,16 @@
+# Checks every pull request. It runs here and not on Cloud Build, as the other repositories' checks do: this repository is
+# public, and what runs there may read the private ones.
+name: checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/checks.sh
