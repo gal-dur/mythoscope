@@ -1,0 +1,26 @@
+.why {
+  font-weight: 700;
+}
+.why .ic {
+  flex: none;
+  margin-top: 1px;
+}
+.why.critical {
+  color: var(--crit);
+}
+.why.high {
+  color: var(--high);
+}
+.why.moderate {
+  color: var(--mod);
+}
+.why.useless {
+  color: var(--use);
+}
+.why.safe {
+  color: var(--ok);
+}
+.why.na {
+  color: var(--muted);
+  font-weight: 400;
+}

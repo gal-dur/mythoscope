@@ -1,0 +1,12 @@
+.about {
+  font: inherit;
+  font-size: 14px;
+  color: var(--navy);
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}

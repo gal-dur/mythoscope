@@ -1,0 +1,129 @@
+.agebar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.agebar .lbl {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+  box-shadow: 0 0 0 1.5px #fffdf7;
+  vertical-align: baseline;
+}
+.q {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.qrow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.qrow .q {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.fbtn {
+  position: relative;
+  flex: 0 0 auto;
+  width: 42px;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.fbtn[aria-expanded="true"] {
+  background: var(--navy);
+  color: #f4ecd8;
+}
+.fbtn .dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--crit);
+  border: 2px solid var(--paper);
+}
+.fbtn .dot[hidden] {
+  display: none;
+}
+.fpanel {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.fpanel[hidden] {
+  display: none;
+}
+.fpanel .lbl {
+  margin-top: 8px;
+}
+.fpanel .lbl:first-child {
+  margin-top: 0;
+}
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.opts button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid var(--navy);
+  background: var(--card);
+  color: var(--navy);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.opts button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #f4ecd8;
+  font-weight: 700;
+}
+.fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+.fdone {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--navy);
+  color: #f4ecd8;
+  cursor: pointer;
+}

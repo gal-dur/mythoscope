@@ -1,0 +1,63 @@
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 12px;
+}
+.matrix button {
+  font: inherit;
+  font-size: 10px;
+  text-align: center;
+  padding: 6px 1px;
+  border-radius: 6px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--navy);
+  background: var(--card);
+}
+.matrix.top {
+  margin-top: 0;
+}
+.matrix.top button {
+  border-color: var(--navy);
+  padding: 8px 1px;
+}
+.matrix.top button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #f4ecd8;
+}
+.matrix button[aria-pressed="true"] {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy);
+}
+.matrix button b {
+  display: block;
+  font-size: 11px;
+}
+.matrix .critical {
+  background: var(--crit-bg);
+  color: var(--crit);
+}
+.matrix .high {
+  background: var(--high-bg);
+  color: var(--high);
+}
+.matrix .moderate {
+  background: var(--mod-bg);
+  color: var(--mod);
+}
+.matrix .useless {
+  background: var(--use-bg);
+  color: var(--use);
+}
+.matrix .safe {
+  background: #dcebe2;
+  color: var(--ok);
+}
+.matrix .na {
+  background: transparent;
+  color: var(--na);
+  border: 1px dashed var(--line);
+}

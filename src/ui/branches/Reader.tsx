@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight } from "../leaves/icons";
 import { Slides } from "../leaves/Slides";
 import { useKeys } from "../leaves/useKeys";
 import { MythCard } from "./MythCard";
+import "./FullScreen.css";
+import "./Reader.css";
 
 interface Props {
   /** The myths the reader pages through: the ones the list shows, in its order. */

@@ -1,3 +1,5 @@
+import "./Dots.css";
+
 interface Props {
   readonly filled: number;
   readonly of: number;

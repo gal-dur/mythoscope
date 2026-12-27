@@ -1,0 +1,47 @@
+body:has(.reader) {
+  overflow: hidden;
+}
+.reader {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+.rbar {
+  background: var(--navy);
+  color: #f4ecd8;
+  border-bottom: 3px solid var(--gold);
+}
+.rbar .wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.rbtn {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  min-width: 36px;
+  justify-content: center;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #6f7fa0;
+  background: transparent;
+  color: #f4ecd8;
+  cursor: pointer;
+}
+.rbtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.rbtn.back {
+  padding-left: 6px;
+}
