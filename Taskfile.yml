@@ -28,7 +28,7 @@ tasks:
     desc: Lint and format check, typecheck, tests and the production build
     deps: [image]
     cmds:
-      - "{{.RUN}} {{.IMAGE}} sh -c 'biome ci . && tsc -p . && vitest run && vite build --emptyOutDir'"
+      - "{{.RUN}} {{.IMAGE}} npm run check"
 
   fmt:
     desc: Format and apply the safe lint fixes

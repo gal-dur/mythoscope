@@ -19,13 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Build the image
-        run: docker build -t mythoscope -f Containerfile .
       - name: Check and build
-        run: >
-          docker run --rm --init --user "$(id -u):$(id -g)" -e HOME=/tmp
-          -v "$PWD:/work" -w /work mythoscope
-          sh -c 'biome ci . && tsc -p . && vitest run && vite build --emptyOutDir'
+        run: scripts/checks.sh
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
