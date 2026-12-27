@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Every check a pull request gets: what `task check` runs, with Docker instead of podman. Leaves the built site in dist/.
-# Cloud Build runs it (gal-dur/org, infra/checks.py), and so does the publishing of the site; any machine with Docker can.
+# Every check a pull request gets: what `task check` runs, with Docker instead of podman. Leaves the built site in dist/,
+# which .github/workflows/pages.yml publishes. Any machine with Docker can run it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
