@@ -33,6 +33,8 @@ src/
     leaves/    generic parts that know nothing of myths (a test reads their imports)
 ```
 
+- **Styles**: each component imports the stylesheet beside it; what two share has a file named for
+  it (`AgeMatrix.css`). Colours, fonts and plain elements are in `src/base.css`.
 - **Adding a myth**: add a record to the file for its part in `src/data/`, with a new `id`, and
   any new source to `src/data/sources.ts`. A source key that does not exist fails the typecheck.
 - **Changing behaviour**: add or change an `Event` in `src/state/state.ts`. The reducer matches

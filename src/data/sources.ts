@@ -1,3 +1,4 @@
+// One table: every cited source, looked up by key. Long because the list is.
 import type { Source } from "../domain/types";
 
 /** Every source a myth cites, by the key the myth names it with. */

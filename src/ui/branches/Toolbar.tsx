@@ -4,6 +4,9 @@ import { ageIds, type Section } from "../../domain/types";
 import type { Event } from "../../state/state";
 import { Choice, type Option } from "../leaves/Choice";
 import { FilterLines } from "../leaves/icons";
+import "./AgeMatrix.css";
+import "./TextButton.css";
+import "./Toolbar.css";
 
 interface Props {
   readonly selection: Selection;

@@ -14,6 +14,8 @@ import { Choice } from "../leaves/Choice";
 import { Dots } from "../leaves/Dots";
 import { ChainLink } from "../leaves/icons";
 import { Verdict } from "./Verdict";
+import "./AgeMatrix.css";
+import "./MythCard.css";
 
 interface Props {
   readonly myth: Myth;

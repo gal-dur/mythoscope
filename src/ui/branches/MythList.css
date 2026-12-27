@@ -1,0 +1,27 @@
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.found {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 10px;
+  min-height: 1px;
+}
+.found button {
+  font: inherit;
+  color: var(--navy);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

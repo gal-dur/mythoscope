@@ -1,3 +1,4 @@
+// One table: the myths of one part, a record each. Long because the list is.
 import type { MythRecord } from "./record";
 
 /** Что вызывает. */

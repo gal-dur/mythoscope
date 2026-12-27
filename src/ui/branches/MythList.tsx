@@ -3,6 +3,8 @@ import { isFiltered, type Selection } from "../../domain/select";
 import type { Myth } from "../../domain/types";
 import type { Event } from "../../state/state";
 import { MythRow } from "./MythRow";
+import "./TextButton.css";
+import "./MythList.css";
 
 interface Props {
   readonly listed: readonly Myth[];

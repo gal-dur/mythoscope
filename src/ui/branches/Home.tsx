@@ -1,6 +1,7 @@
 import { levelLabels } from "../../domain/labels";
 import type { Level } from "../../domain/types";
 import { ArrowRight } from "../leaves/icons";
+import "./Home.css";
 
 const scale: readonly (readonly [Level, string])[] = [
   ["critical", "описаны тяжёлые исходы, метод недопустим."],

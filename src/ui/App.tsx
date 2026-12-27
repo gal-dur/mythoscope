@@ -14,6 +14,7 @@ import { Reader } from "./branches/Reader";
 import { Study } from "./branches/Study";
 import { Toolbar } from "./branches/Toolbar";
 import { useAfter } from "./leaves/useAfter";
+import "./App.css";
 
 const nextState = nextStateOver(myths);
 

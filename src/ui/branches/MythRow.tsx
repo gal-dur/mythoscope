@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { AgeId, Myth } from "../../domain/types";
 import { ChevronRight } from "../leaves/icons";
 import { Verdict } from "./Verdict";
+import "./MythRow.css";
 
 interface Props {
   readonly myth: Myth;

@@ -3,6 +3,8 @@ import type { Cited } from "../../domain/types";
 import type { Event } from "../../state/state";
 import { ChevronLeft } from "../leaves/icons";
 import { useKeys } from "../leaves/useKeys";
+import "./FullScreen.css";
+import "./Study.css";
 
 /** The markdown renderer is heavy and only a study needs it, so it arrives with the first one. */
 const Markdown = lazy(async () => ({ default: (await import("../leaves/Markdown")).Markdown }));
