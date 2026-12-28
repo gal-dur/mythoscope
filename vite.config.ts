@@ -22,5 +22,5 @@ export default defineConfig({
     // Vite's default (the checkout only) refuses the font files the @fontsource CSS points at.
     fs: { allow: [searchForWorkspaceRoot(process.cwd()), "/node_modules"] },
   },
-  test: { environment: "node", include: ["src/**/*.test.{ts,tsx}"] },
+  test: { environment: "node", include: ["{src,scripts}/**/*.test.{ts,tsx}"] },
 });

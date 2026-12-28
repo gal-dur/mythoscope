@@ -10,7 +10,7 @@
     "lint": "biome ci .",
     "fmt": "biome check --write .",
     "test": "vitest run",
-    "release:site": "vite build --emptyOutDir && echo \"$VERSION\" > dist/version.txt && node scripts/release.ts"
+    "release:site": "vite build --emptyOutDir && node scripts/release.ts"
   },
   "dependencies": {
     "@fontsource/pt-sans": "5.3.0",

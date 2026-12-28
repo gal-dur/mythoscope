@@ -4,12 +4,12 @@
 #
 #   infra/in-image.sh <command>...
 #
-# Set by infra/release.py: VERSION, the commit; FIREBASE_PROJECT, where it goes.
+# Set by infra/release.py: FIREBASE_PROJECT, where it goes.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 docker build --quiet --tag mythoscope --file Containerfile .
 # Google counts requests to the project of the account, which is not this one, unless told otherwise.
 docker run --rm --init --network cloudbuild --env HOME=/tmp --volume "$PWD:/work" --workdir /work \
-    --env VERSION --env FIREBASE_PROJECT --env GOOGLE_CLOUD_QUOTA_PROJECT="$FIREBASE_PROJECT" \
+    --env FIREBASE_PROJECT --env GOOGLE_CLOUD_QUOTA_PROJECT="$FIREBASE_PROJECT" \
     mythoscope "$@"
