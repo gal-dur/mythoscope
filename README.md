@@ -45,8 +45,14 @@ src/
 
 ## Publishing
 
-Every push to `main` runs `.github/workflows/pages.yml`: the same checks as `task check`, in the
-same image, then `dist/` goes to GitHub Pages at <https://mythoscope.ch/>.
+Every push to `main` is published twice for now, until <https://mythoscope.ch/> points to the second:
+
+- **GitHub Pages**: `.github/workflows/pages.yml` runs the same checks as `task check`, in the same image, and publishes
+  `dist/`.
+- **Firebase Hosting**: our own deployer applies the Pulumi program in `infra/`. It builds the site, puts it on Hosting
+  and then looks whether that version is live.
+
+GitHub checks every pull request (`scripts/checks.sh`). Nothing of a pull request runs in the deployer.
 
 ## Cited links
 

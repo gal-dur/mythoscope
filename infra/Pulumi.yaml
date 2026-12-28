@@ -1,0 +1,7 @@
+name: mythoscope
+description: MythoScope on Firebase Hosting, in project rezin-mythoscope-7d2e
+runtime:
+  name: python
+  options:
+    toolchain: uv
+    virtualenv: .venv

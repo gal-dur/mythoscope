@@ -9,7 +9,9 @@
     "typecheck": "tsc -p .",
     "lint": "biome ci .",
     "fmt": "biome check --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "release:site": "vite build --emptyOutDir && echo \"$VERSION\" > dist/version.txt && firebase deploy --non-interactive --project \"$FIREBASE_PROJECT\" --only hosting",
+    "release:check": "node scripts/live.ts"
   },
   "dependencies": {
     "@fontsource/pt-sans": "5.3.0",
@@ -27,6 +29,7 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
+    "firebase-tools": "16.0.1",
     "jsdom": "31.0.1",
     "typescript": "7.0.2",
     "vite": "8.3.8",
