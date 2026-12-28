@@ -49,8 +49,8 @@ Every push to `main` is published twice for now, until <https://mythoscope.ch/> 
 
 - **GitHub Pages**: `.github/workflows/pages.yml` runs the same checks as `task check`, in the same image, and publishes
   `dist/`.
-- **Firebase Hosting**: our own deployer applies the Pulumi program in `infra/`. It builds the site, puts it on Hosting
-  and then looks whether that version is live.
+- **Firebase Hosting**: our own deployer applies the Pulumi program in `infra/`. It builds the site and tests it
+  at an address of its own; only then do visitors get that version (`scripts/hosting.ts`).
 
 GitHub checks every pull request (`scripts/checks.sh`). Nothing of a pull request runs in the deployer.
 

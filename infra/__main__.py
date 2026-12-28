@@ -15,9 +15,8 @@ DOMAIN = "mythoscope.ch"
 project = gcp.config.project
 version = commit()
 
+# Tested at an address of its own before visitors get it: when it is not right, they keep the version they have.
 site = released("site", "release:site", project, version, after=[])
-# The deploy fails when what is live is not what was deployed.
-released("live-check", "release:check", project, version, after=[site])
 
 address = gcp.firebase.HostingCustomDomain(
     "address",

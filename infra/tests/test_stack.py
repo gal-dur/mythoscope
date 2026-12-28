@@ -32,8 +32,8 @@ build()  # Returns once everything is made.
 COMMANDS = [inputs for (kind, _), inputs in made.items() if kind == "command:local:Command"]
 
 
-def test_each_commit_brings_the_site_and_then_looks_at_what_is_live():
-    assert [inputs["create"].split()[-1] for inputs in COMMANDS] == ["release:site", "release:check"]
+def test_each_commit_brings_the_site():
+    assert [inputs["create"].split()[-1] for inputs in COMMANDS] == ["release:site"]
     assert len({inputs["environment"]["VERSION"] for inputs in COMMANDS}) == 1
 
 
