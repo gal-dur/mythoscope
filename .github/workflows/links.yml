@@ -24,24 +24,9 @@ jobs:
         run: docker build -t mythoscope -f Containerfile .
       - name: Check the links
         id: check
-        run: |
-          docker run --rm --init --user "$(id -u):$(id -g)" -e HOME=/tmp \
-            -v "$PWD:/work" -w /work mythoscope \
-            node scripts/check-links.ts --report=links-report.md && bad=0 || bad=1
-          cat links-report.md >> "$GITHUB_STEP_SUMMARY"
-          echo "bad=$bad" >> "$GITHUB_OUTPUT"
+        run: scripts/links-report.sh
       - name: Report in an issue
-        run: |
-          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
-          if [ "${{ steps.check.outputs.bad }}" = 1 ]; then
-            if [ -n "$number" ]; then
-              gh issue edit "$number" --body-file links-report.md
-            else
-              gh issue create --title "$TITLE" --body-file links-report.md
-            fi
-          elif [ -n "$number" ]; then
-            gh issue close "$number" --comment "Every cited link answers again."
-          fi
+        run: scripts/links-issue.sh "${{ steps.check.outputs.bad }}"
       - name: Fail when a link is dead or moved
         if: steps.check.outputs.bad == '1'
         run: exit 1
