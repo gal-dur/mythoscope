@@ -13,4 +13,4 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: scripts/checks.sh
+      - run: npx --yes @go-task/cli@3.55.0 check
