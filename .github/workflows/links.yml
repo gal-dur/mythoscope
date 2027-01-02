@@ -17,16 +17,17 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      TITLE: Dead or moved source links
     steps:
       - uses: actions/checkout@v7
-      - name: Build the image
-        run: docker build -t mythoscope -f Containerfile .
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
       - name: Check the links
         id: check
-        run: scripts/links-report.sh
+        continue-on-error: true
+        run: npx --yes @go-task/cli@3.55.0 links -- --report=links-report.md
       - name: Report in an issue
-        run: scripts/links-issue.sh "${{ steps.check.outputs.bad }}"
+        run: node scripts/links-issue.ts "${{ steps.check.outcome }}"
       - name: Fail when a link is dead or moved
-        if: steps.check.outputs.bad == '1'
+        if: steps.check.outcome == 'failure'
         run: exit 1

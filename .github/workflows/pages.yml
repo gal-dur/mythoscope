@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Check and build
-        run: scripts/checks.sh
+        run: npx --yes @go-task/cli@3.55.0 check
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

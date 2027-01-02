@@ -3,20 +3,22 @@ version: "3"
 vars:
   IMAGE: localhost/mythoscope:local
   RUN: podman run --rm --init --userns=keep-id --hostname mythoscope -e HOME=/tmp -v {{.ROOT_DIR}}:/work:Z -w /work
+  NODE: mirror.gcr.io/library/node:26.13.0-trixie-slim
   PORT: '{{.PORT | default "5174"}}'
 
 tasks:
   loopback:
     desc: Fails if any port is published beyond 127.0.0.1 (a dependency of every task, via image)
     cmds:
-      - scripts/check-loopback.sh
+      - "{{.RUN}} {{.NODE}} node scripts/check-loopback.ts"
 
   image:
-    desc: Build the one image (the dependencies); rebuilt when the lock changes
+    desc: Build the one image (the dependencies) when the lock changes, and remove the one before it
     deps: [loopback]
     sources: [Containerfile, package.json, package-lock.json]
     cmds:
-      - scripts/build-image.sh {{.IMAGE}} -f Containerfile .
+      - podman build --tag {{.IMAGE}} --file Containerfile .
+      - podman image prune --force --filter label=project=mythoscope
 
   dev:
     desc: "The site on http://localhost:{{.PORT}}, reloading on every edit"
@@ -28,7 +30,10 @@ tasks:
     desc: Lint and format check, typecheck, tests and the production build
     deps: [image]
     cmds:
-      - "{{.RUN}} {{.IMAGE}} npm run check"
+      - "{{.RUN}} {{.IMAGE}} biome ci ."
+      - "{{.RUN}} {{.IMAGE}} tsc -p ."
+      - "{{.RUN}} {{.IMAGE}} vitest run"
+      - "{{.RUN}} {{.IMAGE}} vite build --emptyOutDir"
 
   fmt:
     desc: Format and apply the safe lint fixes
@@ -51,4 +56,4 @@ tasks:
   add:
     desc: "Add dependencies at their latest release, pinned exactly: task add -- [-D] <package>…"
     cmds:
-      - "{{.RUN}} mirror.gcr.io/library/node:26.13.0-trixie-slim npm install --package-lock-only --save-exact --no-audit --no-fund {{.CLI_ARGS}}"
+      - "{{.RUN}} {{.NODE}} npm install --package-lock-only --save-exact --no-audit --no-fund {{.CLI_ARGS}}"
